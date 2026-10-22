@@ -17,7 +17,7 @@ class DpsReportLogFetcher(
 ) : WithLogger {
     fun fetchJson(permalink: String): Uni<JsonLog> =
         dpsReportClient.fetchJson(permalink, null)
-            .onFailure()
+            .onFailure { !it.isDpsReportJsonFailure() }
             .recoverWithUni { failure ->
                 LOG.warn("Failed to fetch $permalink. Retrying once with a fresh cache key.", failure)
                 dpsReportClient.fetchJson(permalink, UUID.randomUUID().toString())

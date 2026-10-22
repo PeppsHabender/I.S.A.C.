@@ -14,7 +14,8 @@ import reactor.core.publisher.Mono
 object ErrorEmbeds {
     const val NO_LOGS_EXC_MSG = "**Are you sure there even was any dps to analyze? Because I.S.A.C. could not " +
         "extract any logs from your input!**\nDid you include 'https' in your dps.report links?"
-    const val FETCHING_EXC_MSG = "**It looks like there was an error downloading your logs.. Maybe dps.report is down?**"
+    const val FETCHING_EXC_MSG = "**I.S.A.C. could not download one of your dps.report logs.**"
+    const val PARSING_EXC_MSG = "**I.S.A.C. could not read the data in one of your dps.report logs.**"
     const val ANALYZE_EXC_MSG = "**Oups.. Looks like your dps might have been too low, I.S.A.C. failed to analyze your logs!**" +
         "\nMaybe this could help..."
     const val ANALYZE_WM_EXC_MSG = "**Oups.. Looks like wingman isnt too nice to us!**\nMaybe this could help..."

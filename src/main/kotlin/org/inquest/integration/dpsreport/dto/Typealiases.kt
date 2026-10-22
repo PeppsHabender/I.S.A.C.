@@ -9,6 +9,7 @@ typealias IntList = List<Int>
 typealias IntListList = ListList<Int>
 
 typealias IntListListList = ListListList<Int>
+typealias LongListList = ListList<Long>
 
 typealias DoubleList = List<Double>
 

@@ -16,6 +16,7 @@ import org.inquest.discord.isac.shared.CommonOptions.WM_OPTION
 import org.inquest.discord.support.optionAsBoolean
 import org.inquest.discord.support.optionAsString
 import org.inquest.integration.dpsreport.DpsReportLogFetcher
+import org.inquest.integration.dpsreport.isDpsReportJsonFailure
 import org.inquest.persistence.mongo.Channel
 import org.inquest.persistence.mongo.ChannelAnalysis
 import org.inquest.persistence.mongo.ChannelSettings
@@ -67,7 +68,10 @@ class AnalyzeWorkflow : WithLogger {
         }.collectSortedList { o1, o2 -> o1.second.startTime().compareTo(o2.second.startTime()) }
         .flatMap { if (it.isEmpty()) event.raiseException(LOG, ErrorEmbeds.NO_LOGS_EXC_MSG) else Mono.just(it) }
         .infoLog(LOG, "$interactionId: Downloaded logs.")
-        .onErrorResume { event.raiseException(LOG, ErrorEmbeds.FETCHING_EXC_MSG, withStackTrace = true) }
+        .onErrorResume { failure ->
+            val message = if (failure.isDpsReportJsonFailure()) ErrorEmbeds.PARSING_EXC_MSG else ErrorEmbeds.FETCHING_EXC_MSG
+            event.raiseException(LOG, message, failure, withStackTrace = true)
+        }
 
     private fun attachAccountMappings(
         event: ChatInputInteractionEvent,
