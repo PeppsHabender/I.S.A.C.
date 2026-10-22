@@ -12,14 +12,11 @@ import java.util.UUID
  * Fetches Elite Insights JSON, bypassing the CDN cache once if the regular request fails.
  */
 @ApplicationScoped
-class DpsReportLogFetcher(
-    @param:RestClient private val dpsReportClient: DpsReportClient,
-) : WithLogger {
-    fun fetchJson(permalink: String): Uni<JsonLog> =
-        dpsReportClient.fetchJson(permalink, null)
-            .onFailure { !it.isDpsReportJsonFailure() }
-            .recoverWithUni { failure ->
-                LOG.warn("Failed to fetch $permalink. Retrying once with a fresh cache key.", failure)
-                dpsReportClient.fetchJson(permalink, UUID.randomUUID().toString())
-            }
+class DpsReportLogFetcher(@param:RestClient private val dpsReportClient: DpsReportClient) : WithLogger {
+    fun fetchJson(permalink: String): Uni<JsonLog> = dpsReportClient.fetchJson(permalink, null)
+        .onFailure { !it.isDpsReportJsonFailure() }
+        .recoverWithUni { failure ->
+            LOG.warn("Failed to fetch $permalink. Retrying once with a fresh cache key.", failure)
+            dpsReportClient.fetchJson(permalink, UUID.randomUUID().toString())
+        }
 }
